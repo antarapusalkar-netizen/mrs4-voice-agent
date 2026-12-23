@@ -1,0 +1,48 @@
+{
+  "name": "file_claim",
+  "description": "Use this to register a new claim, only after verify_policy shows an active policy and you have the incident date, damage type and a short description. Read the details back and call it only after the caller says a clear yes.",
+  "pre_call_message": {
+    "en": "Thank you. I am registering your claim now.",
+    "hi": "धन्यवाद। मैं आपका क्लेम अभी दर्ज कर रही हूँ।"
+  },
+  "parameters": {
+    "type": "object",
+    "required": [
+      "policy_number",
+      "incident_date",
+      "damage_type",
+      "description"
+    ],
+    "properties": {
+      "damage_type": {
+        "type": "string",
+        "description": "One of: collision, theft, flood, fire, glass, other."
+      },
+      "description": {
+        "type": "string",
+        "description": "One or two sentences on what happened."
+      },
+      "incident_date": {
+        "type": "string",
+        "description": "Date of the incident in YYYY-MM-DD format, not in the future."
+      },
+      "policy_number": {
+        "type": "string",
+        "description": "Verified policy number, for example POL-100101."
+      }
+    }
+  },
+  "key": "custom_task",
+  "value": {
+    "method": "POST",
+    "param": {
+      "damage_type": "%(damage_type)s",
+      "description": "%(description)s",
+      "incident_date": "%(incident_date)s",
+      "policy_number": "%(policy_number)s"
+    },
+    "url": "https://api-production-ace1b4c4.up.railway.app/v1/insurance/claims",
+    "api_token": "Bearer ${CLAIM_API_KEY}",
+    "headers": {}
+  }
+}

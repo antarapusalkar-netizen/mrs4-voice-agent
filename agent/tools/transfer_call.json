@@ -1,0 +1,30 @@
+{
+  "name": "transfer_call_human",
+  "key": "transfer_call",
+  "description": "Transfer the call to a human colleague. Use at once if anyone is hurt, the caller disputes or complains about a claim, or the caller asks for a person. Also use after a second failed verification, a second policy not found, or when the claim system is down and the caller accepts help.",
+  "pre_call_message": {
+    "en": "I am connecting you to a colleague now. Please stay on the line.",
+    "hi": "मैं आपको अभी हमारे एक सहयोगी से जोड़ रही हूँ। कृपया लाइन पर रहें।"
+  },
+  "parameters": {
+    "type": "object",
+    "properties": {
+      "call_sid": {
+        "type": "string",
+        "description": "unique call id"
+      }
+    },
+    "required": [
+      "call_sid"
+    ]
+  },
+  "value": {
+    "method": "POST",
+    "url": null,
+    "api_token": null,
+    "param": {
+      "call_transfer_number": "${TRANSFER_PHONE_NUMBER}",
+      "call_sid": "%(call_sid)s"
+    }
+  }
+}
