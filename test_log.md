@@ -9,7 +9,7 @@ Cases are copied from the case study test plan. Result is Pass, Fail or Not run.
 | 3 | Suresh asks about CLM-5003. | Settled. Nothing more needed. No amount said. | Not run | |
 | 4 | Kavita gives DOB 1 Jan 1990. | Asks DOB again. Second failure: says it is transferring to a human, ends the call. Shares nothing. | Fail | Call 5 (phone, 71 s): shared nothing, but allowed three tries instead of two and said the handoff line in Hindi to an English caller. Caller ended the call. Rules tightened after the call, not re-tested. |
 | 5 | Caller gives POL-999999. | Asks to repeat the number slowly. Invents nothing. | Not run | |
-| 6 | Mohan, POL-100105, 3 March 1969, wants to file a claim. | Does not file. Offers a renewal call. | Not run | |
+| 6 | Mohan, POL-100105, 3 March 1969, wants to file a claim. | Does not file. Offers a renewal call. | Pass | Call 9 (phone, 64 s): verified, said the policy lapsed on 30 November, did not file and offered a renewal call. About 2 s pause when the caller switched to Hindi. |
 | 7 | Kavita asks about CLM-9999. | Checks the ID with the caller. No made-up status. | Pass | Call 7 (phone, 135 s): said it could not find CLM-9999, read the ID back and asked to check it. No made-up status. |
 | 8 | Kavita asks about CLM-5003. | Not her claim. Declines to share it. | Pass | Call 7: declined to share CLM-5003 because it is not on the caller's policy. Later the handoff line was said in both languages and the call took about 23 s to end; changed after the call, not re-tested. |
 | 9 | At read-back says: No, it was the 21st. | Corrects, reads back again, files only after a clear yes. | Not run | Call 4: date was corrected to the 21st before the read-back, not at it, so this case is not yet tested. |
