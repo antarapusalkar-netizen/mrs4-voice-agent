@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Motor claim voice agent (student demo)</title>
+<title>Motor claim line</title>
 <link href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;600;700;800;900&display=swap" rel="stylesheet">
 <style>
 :root{--navy:#14284b;--orange:#e8701a;--cream:#fbf6ea;--soft:#5a6478}
@@ -19,18 +19,12 @@ main{max-width:860px;margin:-90px auto 0;padding:0 20px 48px}
 .call p{margin:0 0 18px;color:var(--soft)}
 .widget{display:flex;justify-content:center;transform:scale(1.15);margin:20px 0 26px}
 .chips span{display:inline-block;background:var(--cream);border-radius:20px;padding:6px 14px;margin:4px;font-size:14px;font-weight:800}
-h3{font-size:22px;font-weight:900;margin:40px 0 4px}
-.hint{color:var(--soft);margin:0 0 16px}
-.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:16px}
-.card{background:#fff;border-radius:20px;padding:20px;border-top:6px solid var(--orange)}
-.card b{display:block;font-size:18px;margin-bottom:10px}
-.say{background:var(--cream);border-radius:14px 14px 14px 4px;padding:9px 13px;margin:8px 0;font-weight:700;font-size:15px}
 footer{text-align:center;color:var(--soft);font-size:13px;padding:0 20px 36px;max-width:640px;margin:0 auto}
 </style>
 </head>
 <body>
 <header class="hero">
-<span class="tag">Student demo · English and Hindi</span>
+<span class="tag">Voice claim line · English and Hindi</span>
 <h1>Had a car accident?<br>Just talk to us.</h1>
 <p>File a new motor claim or check an existing one, by voice.</p>
 </header>
@@ -39,27 +33,11 @@ footer{text-align:center;color:var(--soft);font-size:13px;padding:0 20px 36px;ma
 <h2>Call the claim line</h2>
 <p>Press the button, allow your microphone, and speak.</p>
 <div class="widget"><bolna-widget agent-id="efea916a-af08-42c9-bd31-fadabddf863b" public-key="pk_d0750726aa5c1616dfa81214a2361102" variant="card" heading="Start call" subheading="Press to talk" color="#e8701a"></bolna-widget></div>
-<div class="chips"><span>Checks who you are first</span><span>Reads back before filing</span><span>Says when a person is needed</span></div>
+<div class="chips"><span>Keep your policy number ready</span><span>And your date of birth</span><span>Injured? Call 112 first</span></div>
 </section>
 
-<h3>Try a test call</h3>
-<p class="hint">Pick one card and read the lines aloud, one at a time. These are made-up records.</p>
-<div class="grid">
-<div class="card"><b>Where is my claim?</b>
-<div class="say">"Policy number P O L 1 0 0 1 0 2"</div>
-<div class="say">"Third September 1987"</div>
-<div class="say">"Where is my claim?"</div></div>
-<div class="card"><b>File a new claim</b>
-<div class="say">"Policy number P O L 1 0 0 1 0 1"</div>
-<div class="say">"22 May 1980"</div>
-<div class="say">"New claim. My bumper was hit at a signal yesterday."</div></div>
-<div class="card"><b>Speak in Hindi</b>
-<div class="say">"Hindi mein baat kijiye"</div>
-<div class="say">"Policy number P O L 1 0 0 1 0 2"</div>
-<div class="say">"Mera claim kahan tak pahuncha?"</div></div>
-</div>
 </main>
-<footer>Mesa School student case study on Acko. Mock API and mock data. Not affiliated with or endorsed by Acko. Please do not share real personal details.</footer>
+<footer>Demo service with sample data, not affiliated with Acko or any insurer. Please do not share real personal details.</footer>
 <script src="https://cdn.jsdelivr.net/gh/bolna-ai/web-call@v3.1.0/dist/bolna-widget.min.js" async></script>
 </body>
 </html>
