@@ -71,8 +71,12 @@ def stat(num, label, tag):
 slides.append(("A claim call is long, stressful and expensive to staff",
     '<div class="row">' + stat("10,000", "claim calls a month", "estimate") + stat("\u20b9140", "human cost of one call", "5 min (estimate) \u00d7 \u20b928 a minute (Edesy 2026, a voice AI vendor)")
     + stat("\u20b914.0L", "cost of these calls a month", "10,000 \u00d7 \u20b9140, built on estimates") + "</div>"
+    "<div class='facts'><div class='k'>Acko\u2019s own numbers, FY 2025-26</div><div class='af'>"
+    "<div><b>1.62 lakh</b>motor own-damage claims settled</div><div><b>\u20b91,186 Cr</b>motor premium</div><div><b>\u20b926.1 Cr</b>call-centre outsourcing, all products</div>"
+    "<div><b>Not published</b>motor policies in force</div></div></div>"
     '<div class="band two"><div><b>Who calls</b><br>A policy holder just after an accident, theft or flood, sometimes at the roadside, speaking English or Hindi.</div>'
-    '<div><b>Why it matters</b><br>Verify, collect facts, read back, give a claim number. A mistake here costs trust at the worst moment.</div></div>', ""))
+    '<div><b>Why it matters</b><br>Verify, collect facts, read back, give a claim number. A mistake here costs trust at the worst moment.</div></div>',
+    "Acko\u2019s own numbers: <a href='https://acko-cms.ackoassets.com/Annual_Report_2025_26_5a621e575b.pdf'>Acko General Insurance annual report 2025-26</a>. Claim calls a month is our estimate, not from the report."))
 
 # 3 Why voice AI
 rows = [("Answers the call", "Caller may wait for a free person", "Designed to pick up at any hour"),
@@ -171,7 +175,7 @@ slides.append(("Three risks, each with a rule that still needs proof",
 
 # 10 Pilot
 b = '<line x1="40" y1="34" x2="1112" y2="34" stroke="%s" stroke-width="4" stroke-dasharray="2 10" stroke-linecap="round"/>' % NAVY
-weeks = [("Week 1", "Run all 17 tests", "fix what fails"), ("Week 2", "After-hours calls", "review every call"), ("Week 3", "After-hours calls", "measure the metric"), ("Week 4", "Share of daytime calls", "decide go or no-go")]
+weeks = [("Week 1", "Re-run all 17 tests", "fix what fails"), ("Week 2", "After-hours calls", "review every call"), ("Week 3", "After-hours calls", "measure the metric"), ("Week 4", "Share of daytime calls", "decide go or no-go")]
 for i, (w, a, c) in enumerate(weeks):
     x = i * 294
     b += '<circle cx="%d" cy="34" r="14" fill="%s"/>' % (x + 135, ORANGE) + node(x, 66, 270, 100, [w, a, c], "step")
@@ -190,9 +194,10 @@ h1:after{content:'';display:block;width:64px;height:5px;border-radius:5px;backgr
 .body{position:absolute;top:140px;left:64px;width:1152px;height:524px}
 .src{position:absolute;left:64px;bottom:14px;width:1090px;font-size:11.5px;line-height:1.4;color:#5a6478}.pg{position:absolute;right:64px;bottom:14px;font-size:12px;color:#5a6478}
 .k{font-size:14px;font-weight:900;color:%(o)s;text-transform:uppercase;letter-spacing:.06em;margin-bottom:8px}
-.row{display:flex;gap:24px;margin-top:12px}.stat{flex:1;background:#fff;border-radius:18px;border-top:8px solid %(o)s;padding:28px 24px;height:290px}
+.row{display:flex;gap:24px;margin-top:2px}.stat{flex:1;background:#fff;border-radius:18px;border-top:8px solid %(o)s;padding:14px 24px;height:200px}
+.stat .num{font-size:62px}.stat .lab{font-size:19px;margin-top:2px}.stat .tag{margin-top:8px;font-size:14px}.facts{background:#fff;border-radius:16px;padding:14px 24px;margin-top:16px}.af{display:flex;gap:20px}.af>div{flex:1;font-size:15px;color:#5a6478;line-height:1.35}.af b{display:block;font-size:27px;font-weight:900;color:%(n)s}
 .num{font-size:84px;font-weight:900;line-height:1.05}.lab{font-size:22px;font-weight:800;margin-top:8px}.tag{font-size:15px;color:#5a6478;margin-top:14px;line-height:1.4}
-.band{background:%(n)s;color:#fff;border-radius:16px;padding:22px 28px;font-size:19px;line-height:1.45;margin-top:24px}.band b{color:#ffb270}
+.band{background:%(n)s;color:#fff;border-radius:16px;padding:18px 28px;font-size:18px;line-height:1.45;margin-top:16px}.band b{color:#ffb270}
 .two{display:flex;gap:40px}.two>div{flex:1}
 table{border-collapse:separate;border-spacing:0;width:100%%}
 .cmp{margin-top:6px;background:#fff;border-radius:16px;overflow:hidden}.cmp th{background:%(n)s;color:#fff;text-align:left;padding:13px 20px;font-size:17px}.cmp th.us{background:%(o)s}
