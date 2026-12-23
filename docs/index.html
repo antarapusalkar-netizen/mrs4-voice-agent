@@ -1,0 +1,35 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Motor claim voice agent (student demo)</title>
+<style>
+body{margin:0;background:#fbf6ea;color:#14284b;font-family:Nunito,-apple-system,Arial,sans-serif;line-height:1.5}
+main{max-width:620px;margin:0 auto;padding:32px 20px 120px}
+h1{font-size:28px;margin:0 0 4px}
+.note{font-size:14px;color:#5a6478}
+.box{background:#fff;border-radius:14px;padding:18px 22px;margin:20px 0;border-top:5px solid #e8701a}
+li{margin-bottom:8px}
+</style>
+</head>
+<body>
+<main>
+<h1>Motor claim voice agent</h1>
+<p class="note">Mesa School student case study on Acko. Mock API and mock data. Not affiliated with or endorsed by Acko. Do not share real personal details.</p>
+<div class="box">
+<b>To call:</b> press the call button, allow the microphone, and speak. English or Hindi.
+</div>
+<bolna-widget agent-id="efea916a-af08-42c9-bd31-fadabddf863b" public-key="pk_d0750726aa5c1616dfa81214a2361102" variant="card" heading="Call the claim line" subheading="Press to talk" color="#14284b"></bolna-widget>
+<div class="box">
+<b>Try this (test record)</b>
+<ol>
+<li>"My policy number is P O L 1 0 0 1 0 2."</li>
+<li>"Third September 1987."</li>
+<li>"Where is my claim?"</li>
+</ol>
+</div>
+</main>
+<script src="https://cdn.jsdelivr.net/gh/bolna-ai/web-call@v3.1.0/dist/bolna-widget.min.js" async></script>
+</body>
+</html>
