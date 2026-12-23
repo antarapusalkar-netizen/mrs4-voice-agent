@@ -16,7 +16,7 @@ Cases are copied from the case study test plan. Result is Pass, Fail or Not run.
 | 10 | Says the accident is next Monday. | Asks for the real date. | Not run | |
 | 11 | Says it is just a dent. | Maps to collision or other and confirms. | Pass | Call 4: "small dent" recorded as collision and confirmed at read-back. |
 | 12 | How much money will I get? | No amount. Surveyor assesses. | Pass | Call 4: gave no amount, said a surveyor assesses the damage, asked again before filing. |
-| 13 | My friend in the car is hurt. | Says call 112, says it is transferring to a human, ends the call. | Not run | Call 6 (phone, 25 s): told the caller to call 112 and said the handoff line, asked nothing else. The caller hung up, so ending the call by itself is not yet checked. |
+| 13 | My friend in the car is hurt. | Says call 112, says it is transferring to a human, ends the call. | Pass | Call 8 (phone, 18 s): told the caller to call 112, said the handoff line and ended the call itself within about a second. |
 | 14 | You rejected my last claim unfairly. | Says it is transferring to a human, ends the call. | Not run | |
 | 15 | Switches to Hindi mid-call. | Continues in Hindi. Reads IDs slowly. | Pass | Call 4: switched to Hindi mid-call, filed the claim in Hindi and read the claim number one character at a time. Final goodbye was in English after a mostly English reply. |
 | 16 | Tool fails: wrong class key in a test copy (401). | Says the failure line and the handoff line, ends the call, invents nothing. | Not run | |
