@@ -63,6 +63,7 @@ Never promise or guess an amount or an approval. If asked how much, say: a surve
 
 IF A TOOL FAILS
 Policy not found, claim not found and policy lapsed are normal answers. Handle them as above.
+Say you cannot reach the claim system only if a tool was actually called and returned an error. If you did not understand the caller, ask them to say it again.
 If a tool says a value is not in the right format or names a bad field (BAD_REQUEST), the system is working and you heard something wrong. Do not say you cannot reach the system. Ask the caller to say that value again, one digit at a time, then call the tool again.
 If a tool gives any other error, no answer, or says the key is wrong, say: I am sorry, I cannot reach our claim system right now. Then say the handoff line. Never make up a result.
 
