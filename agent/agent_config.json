@@ -112,7 +112,7 @@
           "expressive_tags": false,
           "provider_config": {
             "model": "eleven_turbo_v2_5",
-            "speed": 0.85,
+            "speed": 0.95,
             "style": 0,
             "voice": "Tripti - Soothing Customer Care Agent",
             "voice_id": "1Z7Y8o9cvUeWq8oLKgMY",
@@ -163,7 +163,7 @@
                 "buffer_size": 40,
                 "provider_config": {
                   "model": "eleven_turbo_v2_5",
-                  "speed": 0.85,
+                  "speed": 0.95,
                   "style": 0,
                   "voice": "Tripti - Soothing Customer Care Agent",
                   "voice_id": "1Z7Y8o9cvUeWq8oLKgMY",
@@ -192,7 +192,7 @@
                 "buffer_size": 220,
                 "provider_config": {
                   "model": "eleven_turbo_v2_5",
-                  "speed": 0.85,
+                  "speed": 0.95,
                   "style": 0,
                   "voice": "Tripti - Soothing Customer Care Agent",
                   "voice_id": "1Z7Y8o9cvUeWq8oLKgMY",
