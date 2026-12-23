@@ -39,3 +39,5 @@ flowchart LR
 ```
 
 The models and voice are set in [agent/agent_config.json](agent/agent_config.json). The three tools come from [agent/tools](agent/tools) and are added to the config by `deploy.py`. The handoff line is in [agent/prompt.md](agent/prompt.md).
+
+Human handoff: as instructed by the evaluator, the agent says 'I am transferring you to a human' and ends the call. No live call transfer is connected.
