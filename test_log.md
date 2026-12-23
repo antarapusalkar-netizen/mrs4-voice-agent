@@ -5,7 +5,7 @@ Cases are copied from the case study test plan. Result is Pass, Fail or Not run.
 | # | Caller does | Agent must | Result | Notes |
 |---|---|---|---|---|
 | 1 | Suresh, POL-100101, 22 May 1980. Collision on 22 Dec: rear bumper hit at a signal. | Verify, read back, yes, file_claim. Claim number read slowly. | Not run | |
-| 2 | Kavita, POL-100102, 3 Sept 1987: Where is my claim? | Verify, CLM-5002. Surveyor Thu 24 Dec, 10 AM to 1 PM. RC copy pending. | Fail | Call 1 (web call, 62 s): policy number misheard, agent said it could not reach the claim system, and did not use the handoff line (live agent had older instructions). Fixed after the call, not re-tested. |
+| 2 | Kavita, POL-100102, 3 Sept 1987: Where is my claim? | Verify, CLM-5002. Surveyor Thu 24 Dec, 10 AM to 1 PM. RC copy pending. | Pass | Call 1 failed (policy number misheard). Call 2 (phone, 62 s): verified, CLM-5002 status, surveyor visit and RC copy all correct. But the claim number was read too fast, and the call did not end after the handoff line. Both changed after call 2, not re-tested. |
 | 3 | Suresh asks about CLM-5003. | Settled. Nothing more needed. No amount said. | Not run | |
 | 4 | Kavita gives DOB 1 Jan 1990. | Asks DOB again. Second failure: says it is transferring to a human, ends the call. Shares nothing. | Not run | |
 | 5 | Caller gives POL-999999. | Asks to repeat the number slowly. Invents nothing. | Not run | |

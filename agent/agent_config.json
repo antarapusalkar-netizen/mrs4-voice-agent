@@ -32,9 +32,9 @@
           "en": "The call will now disconnect. Goodbye!"
         },
         "max_silence_repeats": null,
-        "check_if_user_online": true,
+        "check_if_user_online": false,
         "hangup_after_LLMCall": true,
-        "hangup_after_silence": 20,
+        "hangup_after_silence": 10,
         "inbound_ring_duration": 0,
         "welcome_message_delay": 0,
         "whitelist_phone_numbers": null,
@@ -111,7 +111,7 @@
           "expressive_tags": false,
           "provider_config": {
             "model": "eleven_turbo_v2_5",
-            "speed": 1.0,
+            "speed": 0.85,
             "style": 0.0,
             "voice": "Sheps Rocky",
             "voice_id": "d5xU2Rwln0n15oHMmaTU",
@@ -164,7 +164,7 @@
                 "buffer_size": 40,
                 "provider_config": {
                   "model": "eleven_turbo_v2_5",
-                  "speed": 1,
+                  "speed": 0.85,
                   "style": 0,
                   "voice": "Sheps Rocky",
                   "voice_id": "d5xU2Rwln0n15oHMmaTU",
@@ -193,7 +193,7 @@
                 "buffer_size": 220,
                 "provider_config": {
                   "model": "eleven_turbo_v2_5",
-                  "speed": 1,
+                  "speed": 0.85,
                   "style": 0,
                   "voice": "Tripti - Soothing Customer Care Agent",
                   "voice_id": "1Z7Y8o9cvUeWq8oLKgMY",
