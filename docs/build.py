@@ -1,46 +1,11 @@
-"""Builds pitch_deck.pdf and one_pager.pdf. Run: python3 docs/build.py"""
-import subprocess, tempfile
+"""Builds pitch_deck.pdf and one_pager.pdf. Run: python3 docs/measure.py, then python3 docs/build.py"""
+import json, re as _re, subprocess, tempfile
 from pathlib import Path
 
 HERE = Path(__file__).parent
-NAME, SECTION, ROLL = "Antara Pusalkar", "[section]", "[roll number]"
-# Business case inputs. Everything marked estimate is an assumption, not Acko data.
-CALLS, MINUTES, HUMAN_PER_MIN, USD_PER_MIN, FX, HANDOFF, SETUP = 10000, 5, 28, 0.06, 90, 0.20, 300000
-human = MINUTES * HUMAN_PER_MIN
-ai = MINUTES * USD_PER_MIN * FX
-today = CALLS * human
-new = CALLS * ai + CALLS * HANDOFF * human
-saving = today - new
-payback = SETUP / saving
-lakh = lambda v: "₹%.1f lakh" % (v / 100000)
-EDESY = '<a href="https://edesy.in/blog/ai-vs-human-call-center-cost-comparison-india-2026">Edesy 2026, a voice AI vendor</a>'
-BOLNA = '<a href="https://www.bolna.ai/docs/pricing/call-pricing">Bolna call pricing</a>'
+NAME = "Antara Pusalkar"
 REPO = "https://github.com/antarapusalkar-netizen/mrs4-voice-agent"
-
-def table(rows, head=True):
-    out = "<table>"
-    for i, r in enumerate(rows):
-        tag = "th" if head and i == 0 else "td"
-        out += "<tr>" + "".join("<%s>%s</%s>" % (tag, c, tag) for c in r) + "</tr>"
-    return out + "</table>"
-
-def box(title, text):
-    return '<div class="box"><h3>%s</h3><p>%s</p></div>' % (title, text)
-
-def grid(*boxes):
-    return '<div class="grid">%s</div>' % "".join(boxes)
-
-cost_rows = [["Per call (%d min, estimate)" % MINUTES, "Human", "Voice agent"],
-             ["Rate per minute", "₹%d (%s)" % (HUMAN_PER_MIN, EDESY), "$%.2f (%s), at ₹%d/$ (estimate)" % (USD_PER_MIN, BOLNA, FX)],
-             ["Cost per call", "₹%d" % human, "₹%d" % ai]]
-month = ("At %s claim calls a month (estimate) with %d%% going to a human (estimate): today %s, with agent %s, "
-         "<b>saving %s a month</b>. Setup %s (estimate) pays back in %.1f months." %
-         (f"{CALLS:,}", HANDOFF * 100, lakh(today), lakh(new), lakh(saving), lakh(SETUP), payback))
-
-tests = [["1 New claim","9 Date corrected"],["2 Claim status","10 Future date"],["3 Settled claim","11 'Just a dent'"],
-         ["4 Wrong date of birth","12 'How much money?'"],["5 Unknown policy","13 Injury"],["6 Lapsed policy","14 Dispute"],
-         ["7 Unknown claim","15 Hindi switch"],["8 Someone else's claim","16 Tool failure"],["","17 Slow tool"]]
-test_rows = [["Case", "Result", "Case", "Result"]] + [[a, "Not run" if a else "", b, "Not run"] for a, b in tests]
+CALL = json.loads((HERE / "calls.json").read_text())
 
 def render(page, out):
     with tempfile.TemporaryDirectory() as d:
@@ -50,22 +15,7 @@ def render(page, out):
                         "--no-pdf-header-footer", "--virtual-time-budget=15000", "--user-data-dir=" + d + "/c",
                         "--print-to-pdf=" + str(HERE / out), src.as_uri()], check=True, capture_output=True, timeout=120)
 
-def pdf(html, out, size, css):
-    page = """<!DOCTYPE html><meta charset="utf-8"><style>@page{size:%s;margin:0}*{box-sizing:border-box}
-body{margin:0;font-family:-apple-system,'Helvetica Neue',Arial,sans-serif;color:#16181d}a{color:#2957c4}
-table{border-collapse:collapse;width:100%%}td,th{border-bottom:1px solid #dde1e8;text-align:left;vertical-align:top}%s</style>%s""" % (size, css, html)
-    render(page, out)
-
-note = ("<main><h1>Acko motor claim voice agent: speed, cost, business case</h1><p>%s · Mesa case study, mock data.</p>" % NAME
-  + "<h2>Speed</h2><p>Not measured yet: no test call has been run. Median and worst response time will be taken from Bolna call logs.</p>"
-  + "<h2>Cost per call</h2>" + table(cost_rows)
-  + "<h2>Business case</h2><p>%s</p><p>If calls are billed above the list rate, or run longer, the saving falls.</p>" % month
-  + "<h2>Limits today</h2><p>No live transfer to a human: the agent announces it and ends the call. Safety and ownership rules sit in the prompt.</p>"
-  + "<h2>Decision</h2><p>Run a 4-week pilot. Go if 60% or more of claim calls finish correctly with no human, with zero data leaks and zero claims filed without a yes (targets).</p></main>")
-pdf(note, "one_pager.pdf", "A4", "main{padding:16mm}h1{font-size:18pt}h2{font-size:12.5pt;color:#2957c4;margin:5mm 0 1mm}p{font-size:10.5pt;line-height:1.4;margin:1mm 0}td,th{padding:1.5mm 2mm;font-size:9.5pt}")
-
 # ---------- DECK (redesign) ----------
-import re as _re
 NAVY, ORANGE, CREAM = "#14284b", "#e8701a", "#fbf6ea"
 FONTS = '<link href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;600;700;800;900&display=swap" rel="stylesheet">'
 
@@ -186,12 +136,15 @@ slides.append(("A simple stack that works for a pilot, not yet for full scale",
 # 7 Proof
 def case_table(ids):
     return "<table class='cases'>" + "".join("<tr><td class='id'>%d</td><td>%s</td><td class='r'>%s</td></tr>" % (i, CASES[i - 1], chip(res.get(i, "Not run"))) for i in ids) + "</table>"
-head7 = "Not proven yet: none of the 17 test calls has been run" if ran == 0 else "%d of %d test calls passed so far" % (passed, ran)
+notrun = 17 - ran
+head7 = "%d passed, %d failed, %d still to run" % (passed, failed, notrun)
 slides.append((head7,
-    "<div class='proof'><div class='big3'><div><div class='num'>%d / 17</div><div class='lab'>cases run</div></div><div><div class='num'>%d</div><div class='lab'>passed</div></div>"
-    "<div><div class='num'>%d</div><div class='lab'>failed</div></div><div><div class='nm'>not measured</div><div class='lab'>latency, median</div></div><div><div class='nm'>not measured</div><div class='lab'>latency, worst</div></div></div>"
-    % (ran, passed, failed)
-    + "<div class='tables'>" + case_table(range(1, 10)) + case_table(range(10, 18)) + "</div></div>", "Source: test_log.md in the repository. Cases come from the case study test plan."))
+    "<div class='proof'><div class='big3'><div><div class='num'>%d</div><div class='lab'>test calls made</div></div><div><div class='num'>%d / 17</div><div class='lab'>cases passed</div></div>"
+    "<div><div class='num'>%d</div><div class='lab'>failed</div></div><div><div class='num'>%.2fs</div><div class='lab'>reply delay, median</div></div><div><div class='num'>%.1fs</div><div class='lab'>reply delay, worst</div></div></div>"
+    % (CALL["calls"], passed, failed, CALL["median_s"], CALL["worst_s"])
+    + "<div class='tables'>" + case_table(range(1, 10)) + case_table(range(10, 18)) + "</div></div>",
+    "Source: test_log.md and Bolna call logs. Cases come from the case study test plan. Reply delay: %d replies, from the caller\u2019s words being transcribed to the first agent audio; "
+    "it leaves out the end-of-speech wait and the phone network." % CALL["replies"]))
 
 # 8 Business case
 def bar(label, value, width, cls):
@@ -202,7 +155,7 @@ slides.append(("It could save about \u20b99.35 lakh a month, paid back in ~0.3 m
     + "</div><div class='bright'><div class='hero'><div class='num'>\u20b99.35L</div><div>saved a month</div></div><div class='hero alt'><div class='num'>~0.3</div><div>months to pay back \u20b93 lakh setup (estimate)</div></div>"
     "<div class='buyer'><b>Buyer:</b> Acko\u2019s head of customer support</div></div></div>",
     "Call length 5 min: estimate \u00b7 Person \u20b928/min: Edesy 2026, a voice AI vendor \u00b7 Agent $0.04/min: my Bolna dashboard \u00b7 \u20b992.4 per $: therupix.in, 22 Dec 2026<br>"
-    "10,000 calls a month: estimate \u00b7 20% to a person: estimate \u00b7 With agent = all calls at \u20b918.5 + 2,000 calls at \u20b9140 \u00b7 Setup \u20b93 lakh: estimate"))
+    "Billed so far: $%.2f for %.1f test-call minutes<br>10,000 calls a month: estimate \u00b7 20%% to a person: estimate \u00b7 With agent = all calls at \u20b918.5 + 2,000 calls at \u20b9140 \u00b7 Setup \u20b93 lakh: estimate" % (CALL["billed_usd"], CALL["minutes"])))
 
 # 9 Risks
 risks = [("Details reach the wrong person", ["Share nothing until verified is true", "Read a claim only if its policy number matches"], "Tests 4 and 8"),
@@ -287,4 +240,23 @@ for i, sl in enumerate(slides, 1):
 
 page = "<!DOCTYPE html><meta charset='utf-8'><style>@page{size:1280px 720px;margin:0}*{box-sizing:border-box}body{margin:0}%s</style>%s" % (CSS, html)
 render(page, "pitch_deck.pdf")
+
+# ---------- ONE-PAGE NOTE ----------
+def table(rows):
+    return "<table>" + "".join("<tr>" + "".join("<%s>%s</%s>" % ("th" if i == 0 else "td", c, "th" if i == 0 else "td") for c in r) + "</tr>" for i, r in enumerate(rows)) + "</table>"
+
+note = ("<main><h1>Acko motor claim voice agent: speed, cost, business case</h1><p>%s \u00b7 Mesa case study, mock data.</p>" % NAME
+    + "<h2>Speed</h2><p>Median reply delay <b>%.2f s</b>, worst <b>%.1f s</b>, over %d replies in %d test calls (Bolna logs). Measured from the caller\u2019s words being transcribed "
+      "to the first agent audio; it leaves out the end-of-speech wait and the phone network.</p>" % (CALL["median_s"], CALL["worst_s"], CALL["replies"], CALL["calls"])
+    + "<h2>Test results</h2><p>%d of 17 cases passed, %d failed, %d still to run (test_log.md).</p>" % (passed, failed, 17 - ran)
+    + "<h2>Cost per call</h2>" + table([["Per call (5 min, estimate)", "Person", "Voice agent"],
+        ["Rate per minute", "\u20b928 (Edesy 2026, a voice AI vendor)", "$0.04 (my Bolna dashboard) \u00d7 \u20b992.4 per $ (therupix.in, 22 Dec 2026)"],
+        ["Cost per call", "\u20b9140", "about \u20b918.5"]])
+    + "<p>Billed so far: $%.2f for %.1f minutes of test calls.</p>" % (CALL["billed_usd"], CALL["minutes"])
+    + "<h2>Business case</h2><p>At 10,000 claim calls a month (estimate) with 20% going to a person (estimate): today \u20b914.0 lakh, with the agent about \u20b94.65 lakh, "
+      "<b>saving about \u20b99.35 lakh a month</b>. Setup \u20b93 lakh (estimate) pays back in about 0.3 months.</p>"
+    + "<h2>Limits today</h2><p>No live transfer to a person: the agent announces it and ends the call. Safety and ownership rules sit in the prompt. No backup provider is set up.</p>"
+    + "<h2>Decision</h2><p>Run a 4-week pilot. Go if 60% or more of claim calls finish correctly with no person, with zero data leaks and zero claims filed without a yes (targets).</p></main>")
+css = "@page{size:A4;margin:0}*{box-sizing:border-box}body{margin:0;font-family:-apple-system,Arial,sans-serif;color:#14284b}main{padding:16mm}table{border-collapse:collapse;width:100%}h1{font-size:18pt}h2{font-size:12.5pt;color:#e8701a;margin:5mm 0 1mm}p{font-size:10.5pt;line-height:1.4;margin:1mm 0}td,th{border-bottom:1px solid #dde1e8;text-align:left;vertical-align:top;padding:1.5mm 2mm;font-size:9.5pt}"
+render("<!DOCTYPE html><meta charset='utf-8'><style>%s</style>%s" % (css, note), "one_pager.pdf")
 print("Built")
