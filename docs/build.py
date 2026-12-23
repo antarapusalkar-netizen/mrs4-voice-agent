@@ -91,7 +91,7 @@ says = [("\u201cMy policy number is P O L 1 0 0 1 0 2.\u201d", "asks for date of
         ("\u201cThird September 1987.\u201d", "verifies the policy"),
         ("\u201cWhere is my claim?\u201d", "surveyor 24 Dec, 10 AM to 1 PM; RC copy pending")]
 slides.append(("One call to judge it: \u201cWhere is my claim?\u201d",
-    "<div class='demo'><div class='left'><div class='card'><div class='k'>Web-call link</div><div class='tba'>to be added</div></div>"
+    "<div class='demo'><div class='left'><div class='card'><div class='k'>Web-call link</div><div style='font-size:19px;font-weight:900;text-align:center'><a href='https://antarapusalkar-netizen.github.io/mrs4-voice-agent/'>antarapusalkar-netizen.github.io/<br>mrs4-voice-agent</a></div><div style='margin-top:10px;font-size:15px'>Press to talk, allow the microphone</div></div>"
     "<div class='card'><div class='k'>60-second recording</div><div class='tba'>to be added</div></div></div>"
     "<div class='right'><div class='k'>Script for the demo (mock record)</div>"
     + "".join("<div class='say'><span class='n'>%d</span><div><b>%s</b><br><span>Expected: %s</span></div></div>" % (i, a, b) for i, (a, b) in enumerate(says, 1))
