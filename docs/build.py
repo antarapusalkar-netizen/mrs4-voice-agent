@@ -135,7 +135,7 @@ b += node(268, 168, 300, 66, ["3 tools", "verify, status, file claim"], "tool") 
 b += arrow(540, 126, 450, 164, ORANGE) + arrow(570, 201, 614, 201, ORANGE) + arrow(612, 126, 930, 166, ORANGE, "6 5")
 trio = [("Why this stack", "One platform (Bolna), set up by code through its API. Hindi and English. India telephony is included in Bolna\u2019s flat rate on its own numbers (Bolna pricing)."),
         ("At 10,000 calls a day", "About 50,000 minutes, roughly \u20b91.85 lakh a day (estimate). Average 35 calls at once; peaks higher. The account limit today is 2, so a higher tier is needed, plus server-side checks and monitoring."),
-        ("If a provider fails", "<b>No backup is set up</b> for speech, LLM or voice. If the claim API fails, the agent is told to say so, invent nothing, announce handoff and end.")]
+        ("If a provider fails", "<b>Backups are saved, not yet tested:</b> speech to text Sarvam (English), Deepgram (Hindi); LLM gpt-4.1-mini; voice Sarvam. If the claim API fails, the agent is told to say so, invent nothing, announce handoff and end.")]
 slides.append(("A simple stack that works for a pilot, not yet for full scale",
     svg(240, b) + "<div class='trio'>" + "".join("<div><div class='k'>%s</div>%s</div>" % t for t in trio) + "</div>", ""))
 
@@ -283,7 +283,7 @@ note = ("<main><h1>Acko motor claim voice agent: speed, cost, business case</h1>
     + "<p>Billed so far: $%.2f for %.1f minutes of test calls.</p>" % (CALL["billed_usd"], CALL["minutes"])
     + "<h2>Business case</h2><p>At 10,000 claim calls a month (estimate) with 20% going to a person (estimate): today \u20b914.0 lakh, with the agent about \u20b94.65 lakh, "
       "<b>saving about \u20b99.35 lakh a month</b>. Setup \u20b93 lakh (estimate) pays back in about 0.3 months.</p>"
-    + "<h2>Limits today</h2><p>No live transfer to a person: the agent announces it and ends the call. Safety and ownership rules sit in the prompt. No backup provider is set up.</p><p>Human handoff: as instructed by the evaluator, the agent says 'I am transferring you to a human' and ends the call. No live call transfer is connected.</p>"
+    + "<h2>Limits today</h2><p>No live transfer to a person: the agent announces it and ends the call. Safety and ownership rules sit in the prompt. Backups are saved for speech-to-text, LLM and voice, not yet tested in a call.</p><p>Human handoff: as instructed by the evaluator, the agent says 'I am transferring you to a human' and ends the call. No live call transfer is connected.</p><p>As instructed: the agent announces the transfer and ends the call (no live transfer), and no Telegram or email message is sent.</p>"
     + "<h2>Decision</h2><p>Run a 4-week pilot. Go if 60% or more of claim calls finish correctly with no person, with zero data leaks and zero claims filed without a yes (targets).</p></main>")
 css = "@page{size:A4;margin:0}*{box-sizing:border-box}body{margin:0;font-family:-apple-system,Arial,sans-serif;color:#1f2a37}main{padding:16mm}table{border-collapse:collapse;width:100%}h1{font-size:18pt}h2{font-size:12.5pt;color:#b9603f;margin:5mm 0 1mm}p{font-size:10.5pt;line-height:1.4;margin:1mm 0}td,th{border-bottom:1px solid #dde1e8;text-align:left;vertical-align:top;padding:1.5mm 2mm;font-size:9.5pt}"
 render("<!DOCTYPE html><meta charset='utf-8'><style>%s</style>%s" % (css, note), "one_pager.pdf")

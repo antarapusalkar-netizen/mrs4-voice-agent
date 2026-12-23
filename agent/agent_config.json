@@ -82,7 +82,12 @@
             "family": "openai",
             "base_url": null,
             "provider": "bolna",
-            "fallbacks": null,
+            "fallbacks": [
+              {
+                "provider": "openai",
+                "model": "gpt-4.1-mini"
+              }
+            ],
             "verbosity": null,
             "extra_body": null,
             "max_tokens": 250,
@@ -106,7 +111,21 @@
           "stream": true,
           "caching": true,
           "provider": "elevenlabs",
-          "fallbacks": null,
+          "fallbacks": [
+            {
+              "provider": "sarvam",
+              "stream": true,
+              "buffer_size": 220,
+              "audio_format": "wav",
+              "provider_config": {
+                "voice": "Ritu",
+                "voice_id": "ritu",
+                "model": "bulbul:v3",
+                "language": "en-IN",
+                "speed": 1.0
+              }
+            }
+          ],
           "buffer_size": 220,
           "audio_format": "wav",
           "expressive_tags": false,
@@ -131,7 +150,14 @@
           "keywords": "",
           "language": "en",
           "provider": "deepgram",
-          "fallbacks": null,
+          "fallbacks": [
+            {
+              "provider": "sarvam",
+              "model": "saaras:v3",
+              "language": "en",
+              "stream": true
+            }
+          ],
           "endpointing": 500,
           "mip_opt_out": null,
           "bolna_config": null,
@@ -159,7 +185,21 @@
               "synthesizer": {
                 "stream": true,
                 "provider": "elevenlabs",
-                "fallbacks": null,
+                "fallbacks": [
+                  {
+                    "provider": "sarvam",
+                    "stream": true,
+                    "buffer_size": 220,
+                    "audio_format": "wav",
+                    "provider_config": {
+                      "voice": "Ritu",
+                      "voice_id": "ritu",
+                      "model": "bulbul:v3",
+                      "language": "en-IN",
+                      "speed": 1.0
+                    }
+                  }
+                ],
                 "buffer_size": 40,
                 "provider_config": {
                   "model": "eleven_turbo_v2_5",
@@ -177,7 +217,14 @@
                 "stream": true,
                 "language": "en",
                 "provider": "deepgram",
-                "fallbacks": null,
+                "fallbacks": [
+                  {
+                    "provider": "sarvam",
+                    "model": "saaras:v3",
+                    "language": "en",
+                    "stream": true
+                  }
+                ],
                 "bolna_config": null
               },
               "handoff_message": "Let me connect you with {agent_name} who speaks {language}.",
@@ -188,7 +235,21 @@
               "synthesizer": {
                 "stream": true,
                 "provider": "elevenlabs",
-                "fallbacks": null,
+                "fallbacks": [
+                  {
+                    "provider": "sarvam",
+                    "stream": true,
+                    "buffer_size": 220,
+                    "audio_format": "wav",
+                    "provider_config": {
+                      "voice": "Ritu",
+                      "voice_id": "ritu",
+                      "model": "bulbul:v3",
+                      "language": "hi-IN",
+                      "speed": 1.0
+                    }
+                  }
+                ],
                 "buffer_size": 220,
                 "provider_config": {
                   "model": "eleven_turbo_v2_5",
@@ -206,11 +267,18 @@
                 "stream": true,
                 "language": "hi",
                 "provider": "bolna",
-                "fallbacks": null,
+                "fallbacks": [
+                  {
+                    "provider": "deepgram",
+                    "model": "nova-3",
+                    "language": "hi",
+                    "stream": true
+                  }
+                ],
                 "bolna_config": null
               },
               "handoff_message": null,
-              "welcome_message": "Hello from Bolna"
+              "welcome_message": "नमस्ते, मैं Acko की AI claim assistant हूँ। अगर किसी को चोट लगी है, तो कृपया मुझे तुरंत बताइए। नहीं तो, क्या आप अपना policy number बता सकते हैं?"
             }
           },
           "active_language": "en",
