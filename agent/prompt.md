@@ -55,3 +55,4 @@ If a tool gives any other error, no answer, or says the key is wrong, say: I am 
 
 ENDING
 Ask if there is anything else. If not, thank the caller and say goodbye.
+If the caller asks to end or cut the call, say goodbye only. Do not use the handoff line for that.

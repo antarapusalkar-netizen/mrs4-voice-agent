@@ -29,7 +29,8 @@
         "incremental_delay": 300,
         "ambient_noise_track": "office-ambience",
         "call_hangup_message": {
-          "en": "The call will now disconnect. Goodbye!"
+          "en": "The call will now end. Goodbye!",
+          "hi": "अब यह कॉल समाप्त हो रही है। धन्यवाद!"
         },
         "max_silence_repeats": null,
         "check_if_user_online": false,
@@ -112,13 +113,11 @@
           "provider_config": {
             "model": "eleven_turbo_v2_5",
             "speed": 0.85,
-            "style": 0.0,
-            "voice": "Sheps Rocky",
-            "voice_id": "d5xU2Rwln0n15oHMmaTU",
+            "style": 0,
+            "voice": "Tripti - Soothing Customer Care Agent",
+            "voice_id": "1Z7Y8o9cvUeWq8oLKgMY",
             "temperature": 0.5,
-            "clone_strength": null,
-            "similarity_boost": 0.6,
-            "pronunciation_dictionary_locators": null
+            "similarity_boost": 0.6
           }
         },
         "transcriber": {
@@ -166,10 +165,10 @@
                   "model": "eleven_turbo_v2_5",
                   "speed": 0.85,
                   "style": 0,
-                  "voice": "Sheps Rocky",
-                  "voice_id": "d5xU2Rwln0n15oHMmaTU",
+                  "voice": "Tripti - Soothing Customer Care Agent",
+                  "voice_id": "1Z7Y8o9cvUeWq8oLKgMY",
                   "temperature": 0.5,
-                  "similarity_boost": 0.75
+                  "similarity_boost": 0.6
                 },
                 "pronunciation_rules": null
               },
