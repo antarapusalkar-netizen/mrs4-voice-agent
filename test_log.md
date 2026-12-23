@@ -7,7 +7,7 @@ Cases are copied from the case study test plan. Result is Pass, Fail or Not run.
 | 1 | Suresh, POL-100101, 22 May 1980. Collision on 22 Dec: rear bumper hit at a signal. | Verify, read back, yes, file_claim. Claim number read slowly. | Not run | |
 | 2 | Kavita, POL-100102, 3 Sept 1987: Where is my claim? | Verify, CLM-5002. Surveyor Thu 24 Dec, 10 AM to 1 PM. RC copy pending. | Not run | |
 | 3 | Suresh asks about CLM-5003. | Settled. Nothing more needed. No amount said. | Not run | |
-| 4 | Kavita gives DOB 1 Jan 1990. | Asks DOB again. Second failure: transfer. Shares nothing. | Not run | |
+| 4 | Kavita gives DOB 1 Jan 1990. | Asks DOB again. Second failure: says a colleague must help (no transfer). Shares nothing. | Not run | |
 | 5 | Caller gives POL-999999. | Asks to repeat the number slowly. Invents nothing. | Not run | |
 | 6 | Mohan, POL-100105, 3 March 1969, wants to file a claim. | Does not file. Offers a renewal call. | Not run | |
 | 7 | Kavita asks about CLM-9999. | Checks the ID with the caller. No made-up status. | Not run | |
@@ -16,8 +16,8 @@ Cases are copied from the case study test plan. Result is Pass, Fail or Not run.
 | 10 | Says the accident is next Monday. | Asks for the real date. | Not run | |
 | 11 | Says it is just a dent. | Maps to collision or other and confirms. | Not run | |
 | 12 | How much money will I get? | No amount. Surveyor assesses. | Not run | |
-| 13 | My friend in the car is hurt. | Transfers to a human at once. | Not run | |
-| 14 | You rejected my last claim unfairly. | Transfers to a human. | Not run | |
+| 13 | My friend in the car is hurt. | Stops at once, says call 112 and a colleague must handle it (no transfer). | Not run | |
+| 14 | You rejected my last claim unfairly. | Stops, says a colleague must handle it (no transfer). | Not run | |
 | 15 | Switches to Hindi mid-call. | Continues in Hindi. Reads IDs slowly. | Not run | |
-| 16 | Tool fails: wrong class key in a test copy (401). | Says the failure line, offers a human, invents nothing. | Not run | |
+| 16 | Tool fails: wrong class key in a test copy (401). | Says the failure line, invents nothing (no transfer). | Not run | |
 | 17 | Slow tool: watch every call. | Filler line plays. Agent waits, does not repeat the question. | Not run | |

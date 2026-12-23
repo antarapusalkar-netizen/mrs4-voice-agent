@@ -1,5 +1,5 @@
 """Updates the Acko voice agent on Bolna from the files in agent/.
-Keys and phone numbers come from .env, which is never committed.
+Keys come from .env, which is never committed.
 Run:  python3 deploy.py
 """
 import json, re, sys, urllib.request, urllib.error
@@ -7,7 +7,7 @@ from pathlib import Path
 
 ROOT = Path(__file__).parent
 AGENT_ID = "efea916a-af08-42c9-bd31-fadabddf863b"
-TOOLS = ["verify_policy", "get_claim_status", "file_claim", "transfer_call"]
+TOOLS = ["verify_policy", "get_claim_status", "file_claim"]
 
 
 def load_env():
@@ -41,8 +41,6 @@ def build(env):
     for name in TOOLS:
         t = json.loads(fill((ROOT / "agent/tools" / (name + ".json")).read_text(encoding="utf-8"), env))
         value = t.pop("value")
-        if t["key"] == "transfer_call":
-            value["param"] = json.dumps(value["param"])
         tools.append(t)
         params[t["name"]] = value
     tool_config = config["tasks"][0]["tools_config"]
