@@ -3,7 +3,7 @@
   "description": "Use this to register a new claim, only after verify_policy shows an active policy and you have the incident date, damage type and a short description. Read the details back and call it only after the caller says a clear yes.",
   "pre_call_message": {
     "en": "Thank you. I am registering your claim now.",
-    "hi": "धन्यवाद। मैं आपका क्लेम अभी दर्ज कर रही हूँ।"
+    "hi": "Thank you। मैं आपका claim अभी register कर रही हूँ।"
   },
   "parameters": {
     "type": "object",

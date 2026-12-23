@@ -30,7 +30,7 @@
         "ambient_noise_track": "office-ambience",
         "call_hangup_message": {
           "en": "The call will now end. Goodbye!",
-          "hi": "अब यह कॉल समाप्त हो रही है। धन्यवाद!"
+          "hi": "अब call खत्म हो रही है। Thank you!"
         },
         "max_silence_repeats": null,
         "check_if_user_online": false,
@@ -47,7 +47,7 @@
         "voicemail_detection_time": null,
         "check_user_online_message": {
           "en": "Hello, are you still on the line?",
-          "hi": "Hello, क्या आप अभी भी लाइन पर हैं?"
+          "hi": "Hello, क्या आप line पर हैं?"
         },
         "backchanneling_message_gap": 5,
         "backchanneling_start_delay": 5,

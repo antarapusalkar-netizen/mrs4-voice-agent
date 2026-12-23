@@ -3,7 +3,7 @@
   "description": "Use this first, as soon as the caller has told you their policy number and date of birth. It verifies the holder and returns the policy status and any open claim. If verified is false, ask for the date of birth again; share nothing before verified is true.",
   "pre_call_message": {
     "en": "Thank you. One moment while I find your policy.",
-    "hi": "धन्यवाद। एक पल, मैं आपकी पॉलिसी देखती हूँ।"
+    "hi": "Thank you। एक minute, मैं आपकी policy check करती हूँ।"
   },
   "parameters": {
     "type": "object",

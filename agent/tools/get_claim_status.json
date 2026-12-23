@@ -3,7 +3,7 @@
   "description": "Use this when a verified caller asks about an existing claim. Use the claim ID from verify_policy or the one the caller says.",
   "pre_call_message": {
     "en": "Let me check the status of your claim.",
-    "hi": "मैं आपके क्लेम की स्थिति देखती हूँ।"
+    "hi": "एक minute, मैं आपका claim status check करती हूँ।"
   },
   "parameters": {
     "type": "object",
