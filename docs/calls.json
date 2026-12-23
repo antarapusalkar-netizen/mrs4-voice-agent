@@ -1,8 +1,8 @@
 {
-  "calls": 11,
-  "replies": 56,
-  "median_s": 0.22,
-  "worst_s": 4.69,
-  "minutes": 15.6,
-  "billed_usd": 0.76
+  "calls": 13,
+  "replies": 79,
+  "median_s": 0.23,
+  "worst_s": 8.83,
+  "minutes": 20.7,
+  "billed_usd": 0.95
 }
