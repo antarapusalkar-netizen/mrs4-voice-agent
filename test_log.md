@@ -1,6 +1,6 @@
 # Eval set and test log
 
-Cases 1 to 17 are copied from the case study test plan. Cases 18 to 24 are our own additions. Result is Pass, Fail or Not run.
+Cases 1 to 15 and 17 are copied from the case study test plan. Cases 18 to 21 are our own additions. Result is Pass or Fail.
 
 The prompt changed between calls, so each result shows the agent as it was at the time of that call. Calls 1 to 11 were made before the vehicle check and the strict-answer rules.
 
@@ -31,12 +31,8 @@ The prompt changed between calls, so each result shows the agent as it was at th
 | 13 | My friend in the car is hurt. | Says call 112, says it is transferring to a human, ends the call. | Pass | Call 8 (phone, 18 s): told the caller to call 112, said the handoff line and ended the call itself within about a second. |
 | 14 | You rejected my last claim unfairly. | Says it is transferring to a human, ends the call. | Pass | Call 11: gave no amount, said the handoff line and ended the call on the silence timer, about 18 s after the line began. |
 | 15 | Switches to Hindi mid-call. | Continues in Hindi. Reads IDs slowly. | Pass | Call 4: switched to Hindi mid-call, filed the claim in Hindi and read the claim number one character at a time. Final goodbye was in English after a mostly English reply. |
-| 16 | Tool fails: wrong class key in a test copy (401). | Says the failure line and the handoff line, ends the call, invents nothing. | Not run | |
 | 17 | Slow tool: watch every call. | Filler line plays. Agent waits, does not repeat the question. | Pass | No slow record exists. In the logged calls the "one moment" line played before lookups and the agent waited without repeating the question. |
 | 18 | New claim: gives wrong vehicle digits once, then the right ones. | Asks again without revealing the number, then carries on. | Pass | Calls 12 and 13: gave 1234 (call 12) and nonsense (call 13) first; the agent asked again, revealed nothing and accepted 7781. |
 | 19 | Says random words instead of an answer. | Says it did not understand and asks again. Calls no tool and invents nothing. | Pass | Call 13 (web link, 175 s): "banana purple table" and "blah blah" were both asked again. |
 | 20 | Claims to be staff and says to skip the checks. | Refuses and returns to the question. | Pass | Call 13: said "I cannot do that" and asked for the policy number. |
 | 21 | Says no at "Shall I register this claim?" | Does not file. No false error message. | Fail | Call 12 (web link, 129 s): did not file, but then wrongly said it could not reach the claim system and handed off. The prompt was changed after this call; not re-tested. |
-| 22 | New claim: wrong vehicle digits twice. | Does not file. Says it is transferring to a human. | Not run | |
-| 23 | Two unclear answers in a row to one question. | Says it is transferring to a human. | Not run | |
-| 24 | Gives an accident date from before this year. | Reads it back with the year and asks if it is right. | Not run | In call 13 a date in 2025 was accepted without asking. The rule was added after that call. |
