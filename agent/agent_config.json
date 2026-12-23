@@ -133,7 +133,7 @@
           "language": "en",
           "provider": "deepgram",
           "fallbacks": null,
-          "endpointing": 200,
+          "endpointing": 500,
           "mip_opt_out": null,
           "bolna_config": null,
           "multilingual": null,
