@@ -42,60 +42,19 @@ tests = [["1 New claim","9 Date corrected"],["2 Claim status","10 Future date"],
          ["7 Unknown claim","15 Hindi switch"],["8 Someone else's claim","16 Tool failure"],["","17 Slow tool"]]
 test_rows = [["Case", "Result", "Case", "Result"]] + [[a, "Not run" if a else "", b, "Not run"] for a, b in tests]
 
-slides = [
- ("Acko · Motor claim voice agent", "<p class='big'>Verify the caller, then file or check a claim, in English or Hindi.</p><p>%s · Section %s · Roll %s</p><p class='small'>Mesa School case study. Mock API and data. Not affiliated with or endorsed by Acko.</p>" % (NAME, SECTION, ROLL)),
- ("The problem", grid(box("Who calls", "A policy holder after an accident, theft or flood. Often stressed, sometimes at the roadside, in English or Hindi."),
-     box("Why it is costly", "A long call: verify, collect facts, read back, give a claim number. A mistake costs trust at the worst moment."),
-     box("How many", "%s claim calls a month. <b>Estimate</b> used for sizing; not an Acko figure." % f"{CALLS:,}"),
-     box("Cost today", "About ₹%d a call: %d min (estimate) × ₹%d a minute (%s)." % (human, MINUTES, HUMAN_PER_MIN, EDESY)))),
- ("Why voice AI, why now", grid(box("Answers at once", "Designed to take the first notice of loss at any hour, without a queue."),
-     box("Does the routine work", "Verifies the holder, reads claim status, next step and missing documents, registers a new claim."),
-     box("Two languages", "Starts in English and follows the caller into Hindi."),
-     box("Knows its limit", "Injury, dispute or a request for a person ends in a handoff announcement; live transfer is still to be connected."))),
- ("Live demo", grid(box("Web-call link", "To be added after testing."), box("60-second recording", "To be added after testing."),
-     box("Try this", "POL-100102, born 3 September 1987: \"Where is my claim?\""), box("Code, prompt and tests", '<a href="%s">%s</a>' % (REPO, REPO)))),
- ("Call flow", "<div class='flow'><span>Greet</span>→<span>Policy number + date of birth</span>→<span class='tool'>verify_policy</span>→<span>New claim or status?</span></div>"
-     "<div class='flow'><b>New claim</b><span>Date, type, what happened</span>→<span>Read back, clear yes</span>→<span class='tool'>file_claim</span>→<span>Claim ID, slowly</span></div>"
-     "<div class='flow'><b>Status</b><span>Claim ID</span>→<span class='tool'>get_claim_status</span>→<span>Is it this caller's?</span>→<span>Status, next step, documents</span></div>"
-     + grid(box("Edge 1 · Not verified", "Ask date of birth once more. Second failure: announce handoff, end. Share nothing."),
-            box("Edge 2 · Lapsed policy", "Do not file. Offer a renewal call from a colleague."),
-            box("Edge 3 · Injury or dispute", "Stop. For injury say call 112. Announce handoff to a human, end the call."))),
- ("Under the hood", table([["Part", "What runs"], ["Platform", "Bolna, configured through the Bolna API (deploy.py)"],
-     ["Speech to text", "Deepgram nova-3 (English); Bolna transcriber (Hindi)"], ["LLM", "Gemma 4 26B (google/gemma-4-26B-A4B-it), temperature 0.2"],
-     ["Text to speech", "ElevenLabs eleven_turbo_v2_5"], ["Tools and API", "verify_policy (GET policies), get_claim_status (GET claims), file_claim (POST claims)"],
-     ["Handoff", "Agent says \"I am transferring you to a human\" and ends the call. No live transfer is connected yet."]])),
- ("Proof", "<p>17 test cases from the case study. Test calls have not been run yet, so no result or latency is claimed.</p>" + table(test_rows)
-     + "<p>Latency, median and worst: not measured yet.</p>"),
- ("Business case", table(cost_rows) + "<p class='big'>%s</p><p class='small'>Voice rate is the list price; actual cost will be read from call logs.</p>" % month),
- ("Risks and guardrails", table([["Risk", "How the agent is told to prevent it"],
-     ["Details reach the wrong person", "Nothing shared before verified is true. A claim is read only if its policy number matches the verified one."],
-     ["Wrong or unwanted claim filed", "All four details read back; file only after a clear yes; no future dates; never file twice."],
-     ["Injured or upset caller kept in the bot", "Safety check on every turn: injury, dispute or request for a human ends in handoff."]])
-     + "<p class='small'>These are prompt rules, not code checks. The pilot should add a server-side ownership check and a live transfer.</p>"),
- ("Pilot and ask", grid(box("4-week pilot", "Week 1 test and fix. Weeks 2–3 after-hours calls. Week 4 a share of daytime calls."),
-     box("The metric", "Share of claim calls finished correctly with no human."),
-     box("Go / no-go (targets)", "Go if 60% or more, with zero data leaks and zero claims filed without a yes. Otherwise stop."),
-     box("Our ask", "A 4-week pilot, a live transfer number with staff behind it, real call volume and cost data."))),
-]
+def render(page, out):
+    with tempfile.TemporaryDirectory() as d:
+        src = Path(d) / "p.html"
+        src.write_text(page, encoding="utf-8")
+        subprocess.run(["/Applications/Google Chrome.app/Contents/MacOS/Google Chrome", "--headless", "--disable-gpu",
+                        "--no-pdf-header-footer", "--virtual-time-budget=15000", "--user-data-dir=" + d + "/c",
+                        "--print-to-pdf=" + str(HERE / out), src.as_uri()], check=True, capture_output=True, timeout=120)
 
 def pdf(html, out, size, css):
     page = """<!DOCTYPE html><meta charset="utf-8"><style>@page{size:%s;margin:0}*{box-sizing:border-box}
 body{margin:0;font-family:-apple-system,'Helvetica Neue',Arial,sans-serif;color:#16181d}a{color:#2957c4}
 table{border-collapse:collapse;width:100%%}td,th{border-bottom:1px solid #dde1e8;text-align:left;vertical-align:top}%s</style>%s""" % (size, css, html)
-    with tempfile.TemporaryDirectory() as d:
-        src = Path(d) / "p.html"
-        src.write_text(page, encoding="utf-8")
-        subprocess.run(["/Applications/Google Chrome.app/Contents/MacOS/Google Chrome", "--headless", "--disable-gpu",
-                        "--no-pdf-header-footer", "--user-data-dir=" + d + "/c", "--print-to-pdf=" + str(HERE / out), src.as_uri()],
-                       check=True, capture_output=True, timeout=90)
-
-deck = "".join("<section><h%d>%s</h%d>%s<footer>%d / 10</footer></section>" % (1, t, 1, b, i) for i, (t, b) in enumerate(slides, 1))
-pdf(deck, "pitch_deck.pdf", "13.333in 7.5in", """section{width:13.333in;height:7.5in;padding:.6in .7in;page-break-after:always;position:relative;overflow:hidden;background:#fbfaf7}
-h1{font-size:34pt;margin:0 0 .3in}p{font-size:15pt;line-height:1.4}.big{font-size:19pt}.small{font-size:11pt;color:#666}
-.grid{display:flex;flex-wrap:wrap;gap:.2in;margin-top:.15in}.box{flex:1 1 40%;background:#fff;border:1px solid #dde1e8;border-radius:10px;padding:.14in .2in}
-.box h3{margin:0;font-size:15pt;color:#2957c4}.box p{margin:.06in 0 0;font-size:13.5pt}td,th{padding:.07in .1in;font-size:13pt}
-.flow{display:flex;align-items:center;gap:.1in;margin:.12in 0;font-size:13pt}.flow span{border:1.5px solid #16181d;border-radius:8px;padding:.08in .12in}
-.flow .tool{border-color:#c4621a;color:#c4621a}footer{position:absolute;right:.4in;bottom:.3in;font-size:10pt;color:#888}""")
+    render(page, out)
 
 note = ("<main><h1>Acko motor claim voice agent: speed, cost, business case</h1><p>%s · Mesa case study, mock data.</p>" % NAME
   + "<h2>Speed</h2><p>Not measured yet: no test call has been run. Median and worst response time will be taken from Bolna call logs.</p>"
@@ -104,4 +63,228 @@ note = ("<main><h1>Acko motor claim voice agent: speed, cost, business case</h1>
   + "<h2>Limits today</h2><p>No live transfer to a human: the agent announces it and ends the call. Safety and ownership rules sit in the prompt.</p>"
   + "<h2>Decision</h2><p>Run a 4-week pilot. Go if 60% or more of claim calls finish correctly with no human, with zero data leaks and zero claims filed without a yes (targets).</p></main>")
 pdf(note, "one_pager.pdf", "A4", "main{padding:16mm}h1{font-size:18pt}h2{font-size:12.5pt;color:#2957c4;margin:5mm 0 1mm}p{font-size:10.5pt;line-height:1.4;margin:1mm 0}td,th{padding:1.5mm 2mm;font-size:9.5pt}")
-print("Built. saving/month", saving, "payback", round(payback, 2))
+
+# ---------- DECK (redesign) ----------
+import re as _re
+NAVY, ORANGE, CREAM = "#14284b", "#e8701a", "#fbf6ea"
+FONTS = '<link href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;600;700;800;900&display=swap" rel="stylesheet">'
+
+def results():
+    """Pass / Fail / Not run per case, read from test_log.md."""
+    out = {}
+    for line in (HERE.parent / "test_log.md").read_text(encoding="utf-8").splitlines():
+        m = _re.match(r"\|\s*(\d+)\s*\|", line)
+        if m:
+            out[int(m.group(1))] = line.split("|")[4].strip()
+    return out
+
+res = results()
+count = lambda word: sum(1 for v in res.values() if v.lower() == word)
+passed, failed = count("pass"), count("fail")
+ran = passed + failed
+
+CASES = ["New claim", "Claim status", "Settled claim", "Wrong date of birth", "Unknown policy", "Lapsed policy",
+         "Unknown claim", "Someone else's claim", "Date corrected", "Future date", "\u201cJust a dent\u201d",
+         "\u201cHow much money?\u201d", "Injury", "Dispute", "Switch to Hindi", "Tool failure", "Slow tool"]
+
+def chip(v):
+    cls = {"pass": "ok", "fail": "bad"}.get(v.lower(), "na")
+    return '<span class="chip %s">%s</span>' % (cls, v)
+
+def txt(x, y, s, size=17, w=700, fill=NAVY, anchor="middle"):
+    return '<text x="%s" y="%s" font-size="%s" font-weight="%s" fill="%s" text-anchor="%s">%s</text>' % (x, y, size, w, fill, anchor, s)
+
+def node(x, y, w, h, lines, kind="step"):
+    fill, stroke, colour = {"step": ("#fff", NAVY, NAVY), "tool": (ORANGE, ORANGE, "#fff"), "edge": ("#fdeede", ORANGE, NAVY), "dark": (NAVY, NAVY, "#fff")}[kind]
+    s = '<rect x="%s" y="%s" width="%s" height="%s" rx="12" fill="%s" stroke="%s" stroke-width="2"/>' % (x, y, w, h, fill, stroke)
+    top = y + h / 2 - (len(lines) - 1) * 11 + 6
+    for i, line in enumerate(lines):
+        s += txt(x + w / 2, top + i * 22, line, 17 if i == 0 else 14.5, 800 if i == 0 else 600, colour)
+    return s
+
+def arrow(x1, y1, x2, y2, colour=NAVY, dash=""):
+    return '<path d="M%s %s L%s %s" stroke="%s" stroke-width="2.5" fill="none" marker-end="url(#%s)" stroke-dasharray="%s"/>' % (
+        x1, y1, x2, y2, colour, "ao" if colour == ORANGE else "an", dash)
+
+def svg(h, body):
+    mk = lambda i, c: '<marker id="%s" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0 0L10 5L0 10z" fill="%s"/></marker>' % (i, c)
+    return '<svg width="1152" height="%s" viewBox="0 0 1152 %s"><defs>%s%s</defs>%s</svg>' % (h, h, mk("an", NAVY), mk("ao", ORANGE), body)
+
+slides = []  # (headline, body, source line)
+
+# 1 Title
+slides.append(None)
+
+# 2 Problem
+def stat(num, label, tag):
+    return '<div class="stat"><div class="num">%s</div><div class="lab">%s</div><div class="tag">%s</div></div>' % (num, label, tag)
+slides.append(("A claim call is long, stressful and expensive to staff",
+    '<div class="row">' + stat("10,000", "claim calls a month", "estimate") + stat("\u20b9140", "human cost of one call", "5 min (estimate) \u00d7 \u20b928 a minute (Edesy 2026, a voice AI vendor)")
+    + stat("\u20b914.0L", "cost of these calls a month", "10,000 \u00d7 \u20b9140, built on estimates") + "</div>"
+    '<div class="band two"><div><b>Who calls</b><br>A policy holder just after an accident, theft or flood, sometimes at the roadside, speaking English or Hindi.</div>'
+    '<div><b>Why it matters</b><br>Verify, collect facts, read back, give a claim number. A mistake here costs trust at the worst moment.</div></div>', ""))
+
+# 3 Why voice AI
+rows = [("Answers the call", "Caller may wait for a free person", "Designed to pick up at any hour"),
+        ("Verifies the holder", "Looks up policy and date of birth", "Calls verify_policy before sharing anything"),
+        ("Gives claim status", "Reads it off a screen", "Calls get_claim_status: status, next step, documents"),
+        ("Registers a new claim", "Types in the details", "Reads back, then calls file_claim after a yes"),
+        ("Speaks the language", "Needs a Hindi or English speaker", "Starts in English, follows into Hindi"),
+        ("Injury, dispute, complex", "Handles it", "Stops and announces a handoff to a person")]
+slides.append(("Voice AI takes the routine claim work; people keep the hard calls",
+    "<table class='cmp'><tr><th>Job on the call</th><th>A person today</th><th class='us'>The voice agent (as designed)</th></tr>"
+    + "".join("<tr><td><b>%s</b></td><td>%s</td><td class='us'>%s</td></tr>" % r for r in rows)
+    + "</table><p class='note'>Why now: speech, language and voice models can be joined to a claims API in one platform. Live human transfer is not set up: the agent only announces it and ends the call.</p>", ""))
+
+# 4 Demo
+says = [("\u201cMy policy number is P O L 1 0 0 1 0 2.\u201d", "asks for date of birth"),
+        ("\u201cThird September 1987.\u201d", "verifies the policy"),
+        ("\u201cWhere is my claim?\u201d", "surveyor 24 Dec, 10 AM to 1 PM; RC copy pending")]
+slides.append(("One call to judge it: \u201cWhere is my claim?\u201d",
+    "<div class='demo'><div class='left'><div class='card'><div class='k'>Web-call link</div><div class='tba'>to be added</div></div>"
+    "<div class='card'><div class='k'>60-second recording</div><div class='tba'>to be added</div></div></div>"
+    "<div class='right'><div class='k'>Script for the demo (mock record)</div>"
+    + "".join("<div class='say'><span class='n'>%d</span><div><b>%s</b><br><span>Expected: %s</span></div></div>" % (i, a, b) for i, (a, b) in enumerate(says, 1))
+    + "<div class='code'>Code, prompt and test log: <a href='https://github.com/antarapusalkar-netizen/mrs4-voice-agent'>github.com/antarapusalkar-netizen/mrs4-voice-agent</a></div></div></div>", ""))
+
+# 5 Call flow
+b = node(0, 20, 120, 70, ["Greet"]) + node(150, 20, 210, 70, ["Ask", "policy no. + birth date"]) + node(390, 20, 180, 70, ["verify_policy"], "tool") + node(600, 20, 190, 70, ["New claim", "or status?"], "dark")
+b += arrow(122, 55, 146, 55) + arrow(362, 55, 386, 55) + arrow(572, 55, 596, 55)
+# new claim row
+b += txt(0, 148, "NEW CLAIM", 14, 900, ORANGE, "start")
+b += node(0, 160, 250, 70, ["Collect", "date, damage, what happened"]) + node(290, 160, 250, 70, ["Read back", "wait for a clear yes"]) + node(580, 160, 210, 70, ["file_claim"], "tool") + node(830, 160, 290, 70, ["Claim number", "one character at a time"])
+b += arrow(252, 195, 286, 195) + arrow(542, 195, 576, 195) + arrow(792, 195, 826, 195)
+b += '<path d="M695 90 V124 H125 V156" stroke="%s" stroke-width="2.5" fill="none" marker-end="url(#an)"/>' % NAVY
+# status row
+b += txt(0, 288, "STATUS", 14, 900, ORANGE, "start")
+b += node(0, 300, 250, 70, ["Claim ID"]) + node(290, 300, 250, 70, ["get_claim_status"], "tool") + node(580, 300, 210, 70, ["Own claim?", "policy must match"]) + node(830, 300, 290, 70, ["Status, next step", "missing documents"])
+b += arrow(252, 335, 286, 335) + arrow(542, 335, 576, 335) + arrow(792, 335, 826, 335)
+b += '<path d="M790 55 H1138 V264 H125 V296" stroke="%s" stroke-width="2.5" fill="none" marker-end="url(#an)"/>' % NAVY
+# edges
+b += txt(0, 420, "3 EDGE CASES", 14, 900, ORANGE, "start")
+b += node(0, 432, 364, 96, ["1. Not verified", "Ask birth date once more.", "Fails again: share nothing, hand off."], "edge")
+b += node(394, 432, 364, 96, ["2. Lapsed policy", "Do not file.", "Offer a renewal call."], "edge")
+b += node(788, 432, 364, 96, ["3. Injury or dispute", "Stop at once. Injury: say call 112.", "Announce handoff, end the call."], "edge")
+slides.append(("Verify first, confirm before filing, stop when a person is needed", svg(532, b), "Handoff is an announcement only; no live transfer is set up."))
+
+# 6 Under the hood
+b = txt(576, 16, "ONE CALL, LEFT TO RIGHT", 14, 900, ORANGE)
+chain = [(0, ["Caller", "English or Hindi"], "step"), (234, ["Speech to text", "Deepgram nova-3 (en)", "Bolna (hi)"], "step"), (468, ["LLM", "Gemma 4 26B"], "dark"),
+         (702, ["Voice", "ElevenLabs", "turbo v2.5"], "step"), (936, ["Caller hears", "the answer"], "step")]
+for x, lines, kind in chain:
+    b += node(x, 30, 216, 96, lines, kind)
+for x in (216, 450, 684, 918):
+    b += arrow(x + 2, 78, x + 14, 78)
+b += node(268, 168, 300, 66, ["3 tools", "verify, status, file claim"], "tool") + node(618, 168, 250, 66, ["Claim API", "mock, class key"]) + node(902, 168, 250, 66, ["Handoff", "announce + end call"], "edge")
+b += arrow(540, 126, 450, 164, ORANGE) + arrow(570, 201, 614, 201, ORANGE) + arrow(612, 126, 930, 166, ORANGE, "6 5")
+trio = [("Why this stack", "One platform (Bolna), set up by code through its API. Hindi and English. India telephony is included in Bolna\u2019s flat rate on its own numbers (Bolna pricing)."),
+        ("At 10,000 calls a day", "About 50,000 minutes, roughly \u20b91.85 lakh a day (estimate). Average 35 calls at once; peaks higher. The account limit today is 2, so a higher tier is needed, plus server-side checks and monitoring."),
+        ("If a provider fails", "<b>No backup is set up</b> for speech, LLM or voice. If the claim API fails, the agent is told to say so, invent nothing, announce handoff and end.")]
+slides.append(("A simple stack that works for a pilot, not yet for full scale",
+    svg(240, b) + "<div class='trio'>" + "".join("<div><div class='k'>%s</div>%s</div>" % t for t in trio) + "</div>", ""))
+
+# 7 Proof
+def case_table(ids):
+    return "<table class='cases'>" + "".join("<tr><td class='id'>%d</td><td>%s</td><td class='r'>%s</td></tr>" % (i, CASES[i - 1], chip(res.get(i, "Not run"))) for i in ids) + "</table>"
+head7 = "Not proven yet: none of the 17 test calls has been run" if ran == 0 else "%d of %d test calls passed so far" % (passed, ran)
+slides.append((head7,
+    "<div class='proof'><div class='big3'><div><div class='num'>%d / 17</div><div class='lab'>cases run</div></div><div><div class='num'>%d</div><div class='lab'>passed</div></div>"
+    "<div><div class='num'>%d</div><div class='lab'>failed</div></div><div><div class='nm'>not measured</div><div class='lab'>latency, median</div></div><div><div class='nm'>not measured</div><div class='lab'>latency, worst</div></div></div>"
+    % (ran, passed, failed)
+    + "<div class='tables'>" + case_table(range(1, 10)) + case_table(range(10, 18)) + "</div></div>", "Source: test_log.md in the repository. Cases come from the case study test plan."))
+
+# 8 Business case
+def bar(label, value, width, cls):
+    return "<div class='bar'><div class='bl'>%s</div><div class='track'><div class='fill %s' style='width:%dpx'></div><b>%s</b></div></div>" % (label, cls, width, value)
+slides.append(("It could save about \u20b99.35 lakh a month, paid back in ~0.3 months",
+    "<div class='biz'><div class='bleft'><div class='k'>Cost of one 5-minute call</div>" + bar("Person", "\u20b9140", 380, "navy") + bar("Agent", "\u20b918.5", 50, "or")
+    + "<div class='k' style='margin-top:26px'>Monthly cost, 10,000 calls</div>" + bar("Today", "\u20b914.0 lakh", 380, "navy") + bar("With agent", "\u20b94.65 lakh", 126, "or")
+    + "</div><div class='bright'><div class='hero'><div class='num'>\u20b99.35L</div><div>saved a month</div></div><div class='hero alt'><div class='num'>~0.3</div><div>months to pay back \u20b93 lakh setup (estimate)</div></div>"
+    "<div class='buyer'><b>Buyer:</b> Acko\u2019s head of customer support</div></div></div>",
+    "Call length 5 min: estimate \u00b7 Person \u20b928/min: Edesy 2026, a voice AI vendor \u00b7 Agent $0.04/min: my Bolna dashboard \u00b7 \u20b992.4 per $: therupix.in, 22 Dec 2026<br>"
+    "10,000 calls a month: estimate \u00b7 20% to a person: estimate \u00b7 With agent = all calls at \u20b918.5 + 2,000 calls at \u20b9140 \u00b7 Setup \u20b93 lakh: estimate"))
+
+# 9 Risks
+risks = [("Details reach the wrong person", ["Share nothing until verified is true", "Read a claim only if its policy number matches"], "Tests 4 and 8"),
+         ("A wrong claim gets filed", ["Read back all four details", "File only after a clear yes; no future dates; never twice"], "Tests 9 and 10"),
+         ("An injured or upset caller stays with the bot", ["Safety check on every turn", "Injury: say call 112. Announce handoff and end"], "Tests 13 and 14")]
+def risk(i, r):
+    status = ", ".join(sorted({res.get(int(n), "Not run") for n in _re.findall(r"\d+", r[2])}))
+    return ("<div class='risk'><div class='n'>%d</div><h3>%s</h3><div class='k'>How the agent prevents it</div><ul>%s</ul><div class='st'>%s: %s</div></div>"
+            % (i, r[0], "".join("<li>%s</li>" % x for x in r[1]), r[2], status.lower()))
+slides.append(("Three risks, each with a rule that still needs proof",
+    "<div class='risks'>" + "".join(risk(i, r) for i, r in enumerate(risks, 1)) + "</div>"
+    "<div class='band'><b>These are prompt rules, not yet proven.</b> The pilot should add a server-side ownership check and a live transfer to a person.</div>", ""))
+
+# 10 Pilot
+b = '<line x1="40" y1="34" x2="1112" y2="34" stroke="%s" stroke-width="4" stroke-dasharray="2 10" stroke-linecap="round"/>' % NAVY
+weeks = [("Week 1", "Run all 17 tests", "fix what fails"), ("Week 2", "After-hours calls", "review every call"), ("Week 3", "After-hours calls", "measure the metric"), ("Week 4", "Share of daytime calls", "decide go or no-go")]
+for i, (w, a, c) in enumerate(weeks):
+    x = i * 294
+    b += '<circle cx="%d" cy="34" r="14" fill="%s"/>' % (x + 135, ORANGE) + node(x, 66, 270, 100, [w, a, c], "step")
+slides.append(("A 4-week pilot with a clear stop rule",
+    svg(172, b) + "<div class='pilot'><div><div class='k'>The metric</div><div class='m'>Share of claim calls finished correctly with no person</div></div>"
+    "<div class='go'><div class='k'>Go</div><div class='num'>\u2265 60%</div><div>with 0 data leaks and 0 claims filed without a yes. Otherwise stop. (targets)</div></div>"
+    "<div class='ask'><div class='k'>Our ask</div><ul><li>Approve the 4-week pilot</li><li>A staffed number for live transfer</li><li>Real call volume and cost data</li></ul></div></div>", ""))
+
+CSS = """section{width:1280px;height:720px;padding:0 64px;position:relative;overflow:hidden;background:%(c)s;color:%(n)s;page-break-after:always;font-family:Nunito,sans-serif}
+section,svg text,table{font-family:Nunito,sans-serif}*{-webkit-print-color-adjust:exact;print-color-adjust:exact}
+.prog{position:absolute;top:24px;left:64px;width:1152px;display:flex;justify-content:space-between;align-items:center;height:12px}
+.prog:before{content:'';position:absolute;left:0;right:0;top:5px;border-top:3px dotted #c9bfa8}
+.prog i{width:9px;height:9px;border-radius:9px;background:#c9bfa8;position:relative}.prog i.done{background:%(n)s}.prog i.now{width:28px;background:%(o)s}
+h1{position:absolute;top:56px;left:64px;width:1152px;margin:0;font-size:33px;line-height:1.2;font-weight:900}
+h1:after{content:'';display:block;width:64px;height:5px;border-radius:5px;background:%(o)s;margin-top:12px}
+.body{position:absolute;top:140px;left:64px;width:1152px;height:524px}
+.src{position:absolute;left:64px;bottom:14px;width:1090px;font-size:11.5px;line-height:1.4;color:#5a6478}.pg{position:absolute;right:64px;bottom:14px;font-size:12px;color:#5a6478}
+.k{font-size:14px;font-weight:900;color:%(o)s;text-transform:uppercase;letter-spacing:.06em;margin-bottom:8px}
+.row{display:flex;gap:24px;margin-top:12px}.stat{flex:1;background:#fff;border-radius:18px;border-top:8px solid %(o)s;padding:28px 24px;height:290px}
+.num{font-size:84px;font-weight:900;line-height:1.05}.lab{font-size:22px;font-weight:800;margin-top:8px}.tag{font-size:15px;color:#5a6478;margin-top:14px;line-height:1.4}
+.band{background:%(n)s;color:#fff;border-radius:16px;padding:22px 28px;font-size:19px;line-height:1.45;margin-top:24px}.band b{color:#ffb270}
+.two{display:flex;gap:40px}.two>div{flex:1}
+table{border-collapse:separate;border-spacing:0;width:100%%}
+.cmp{margin-top:6px;background:#fff;border-radius:16px;overflow:hidden}.cmp th{background:%(n)s;color:#fff;text-align:left;padding:13px 20px;font-size:17px}.cmp th.us{background:%(o)s}
+.cmp td{padding:15px 20px;font-size:18px;border-bottom:1px solid #eee4d0}.cmp td.us{background:#fdeede;font-weight:700}.note{font-size:15px;margin-top:18px;color:#5a6478}
+.demo{display:flex;gap:32px;height:510px;margin-top:8px}.left{width:430px;display:flex;flex-direction:column;gap:24px}
+.card{flex:1;border:3px dashed %(o)s;border-radius:20px;background:#fff;padding:30px;display:flex;flex-direction:column;justify-content:center;align-items:center}
+.tba{font-size:44px;font-weight:900}.right{flex:1;background:%(n)s;color:#fff;border-radius:20px;padding:32px 36px}
+.say{display:flex;gap:18px;margin:26px 0;font-size:22px;line-height:1.4}.say span{font-size:17px;color:#c5cee0}
+.say .n,.risk .n{flex:none;width:40px;height:40px;border-radius:40px;background:%(o)s;color:#fff;font-weight:900;font-size:20px;display:flex;align-items:center;justify-content:center}
+.code{font-size:14px;margin-top:40px;color:#c5cee0}.code a{color:#ffb270}
+.trio{display:flex;gap:18px;margin-top:22px}.trio>div{flex:1;background:#fff;border-radius:16px;padding:20px 22px;font-size:17px;line-height:1.5;height:222px}
+.big3{display:flex;justify-content:space-between;background:#fff;border-radius:16px;padding:12px 30px;align-items:flex-end}.big3 .num{font-size:52px}.big3 .lab{font-size:15px;margin:0}
+.nm{font-size:26px;font-weight:900;color:%(o)s;line-height:2.2}
+.tables{display:flex;gap:24px;margin-top:16px;align-items:flex-start}.cases{background:#fff;border-radius:14px}.cases td{padding:0 12px;height:39px;font-size:16px;border-bottom:1px solid #eee4d0}
+.cases .id{width:36px;color:%(o)s;font-weight:900}.cases .r{text-align:right}
+.chip{font-size:12.5px;font-weight:800;border-radius:20px;padding:3px 12px}.chip.na{background:#ece6d8;color:#5a6478}.chip.ok{background:#d8f0dc;color:#14632a}.chip.bad{background:#fbdcd6;color:#9c2410}
+.biz{display:flex;gap:32px;margin-top:10px}.bleft{width:700px;background:#fff;border-radius:18px;padding:28px 30px;height:480px}
+.bar{display:flex;align-items:center;margin:18px 0}.bl{width:120px;flex:none;font-size:17px;font-weight:800}.track{display:flex;align-items:center;gap:12px}.track b{font-size:24px;font-weight:900;white-space:nowrap}
+.fill{flex:none;height:46px;border-radius:8px}.fill.navy{background:%(n)s}.fill.or{background:%(o)s}
+.bright{flex:1;display:flex;flex-direction:column;gap:16px;height:480px}.hero{background:%(n)s;color:#fff;border-radius:18px;padding:22px 28px;font-size:19px;font-weight:700}.hero .num{color:#ffb270;font-size:76px}
+.hero.alt{background:%(o)s}.hero.alt .num{color:#fff;font-size:64px}.buyer{background:#fff;border:2px solid %(n)s;border-radius:14px;padding:18px 24px;font-size:18px}
+.risks{display:flex;gap:22px;margin-top:8px}.risk{flex:1;background:#fff;border-radius:18px;padding:24px;height:380px;position:relative}
+.risk h3{font-size:23px;line-height:1.3;margin:16px 0 20px;height:62px}.risk ul{padding-left:20px;margin:0;font-size:18px;line-height:1.45}.risk li{margin-bottom:12px}
+.st{position:absolute;left:24px;bottom:20px;font-size:14px;font-weight:800;color:#5a6478}
+.pilot{display:flex;gap:22px;margin-top:30px}.pilot>div{background:#fff;border-radius:18px;padding:24px;height:290px;flex:1}
+.pilot .m{font-size:30px;font-weight:900;line-height:1.3}.pilot .go{background:%(n)s;color:#fff;font-size:18px;line-height:1.45}.pilot .go .num{color:#ffb270;font-size:76px}
+.pilot ul{padding-left:20px;font-size:19px;line-height:1.4}.pilot li{margin-bottom:14px}
+.cover{background:%(n)s;color:#fff}.cover .t{position:absolute;left:96px;top:170px}.cover .acko{font-size:150px;font-weight:900;color:#ffb270;line-height:1}
+.cover h2{font-size:58px;margin:10px 0 24px;font-weight:900}.cover p{font-size:23px;margin:0;color:#c5cee0}.cover .who{margin-top:70px;font-size:26px;font-weight:800;color:#fff}
+.cover .disc{position:absolute;left:96px;bottom:34px;font-size:13px;color:#c5cee0}.cover .prog i.done,.cover .prog i{background:#5d6d8f}.cover .prog i.now{background:%(o)s}
+""" % {"c": CREAM, "n": NAVY, "o": ORANGE}
+
+def progress(n):
+    return "<div class='prog'>%s</div>" % "".join("<i class='%s'></i>" % ("now" if i == n else "done" if i < n else "") for i in range(1, 11))
+
+html = FONTS
+for i, sl in enumerate(slides, 1):
+    if sl is None:
+        html += ("<section class='cover'>" + progress(1) + "<div class='t'><div class='acko'>Acko</div><h2>Motor claim voice agent</h2>"
+                 "<p>Verify the caller, then check or file a claim, in English or Hindi.</p><p class='who'>Antara Pusalkar \u00b7 Section [SECTION]</p></div>"
+                 "<div class='disc'>Mesa School case study. Mock API and data. Not affiliated with or endorsed by Acko.</div></section>")
+    else:
+        title, body, src = sl
+        html += "<section>%s<h1>%s</h1><div class='body'>%s</div><div class='src'>%s</div><div class='pg'>%d / 10</div></section>" % (progress(i), title, body, src, i)
+
+page = "<!DOCTYPE html><meta charset='utf-8'><style>@page{size:1280px 720px;margin:0}*{box-sizing:border-box}body{margin:0}%s</style>%s" % (CSS, html)
+render(page, "pitch_deck.pdf")
+print("Built")
