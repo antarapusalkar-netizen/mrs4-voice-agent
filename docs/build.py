@@ -143,7 +143,7 @@ slides.append((head7,
     "<div><div class='num'>%d</div><div class='lab'>failed</div></div><div><div class='num'>%.2fs</div><div class='lab'>reply delay, median</div></div><div><div class='num'>%.1fs</div><div class='lab'>reply delay, worst</div></div></div>"
     % (CALL["calls"], passed, failed, CALL["median_s"], CALL["worst_s"])
     + "<div class='tables'>" + case_table(range(1, 10)) + case_table(range(10, 18)) + "</div></div>",
-    "Source: test_log.md and Bolna call logs. Cases come from the case study test plan. Reply delay: %d replies, from the caller\u2019s words being transcribed to the first agent audio; "
+    "Source: test_log.md and Bolna call logs. Cases come from the case study test plan. The agent was improved between calls. Reply delay: %d replies, from the caller\u2019s words being transcribed to the first agent audio; "
     "it leaves out the end-of-speech wait and the phone network." % CALL["replies"]))
 
 # 8 Business case
